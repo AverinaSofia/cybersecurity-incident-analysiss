@@ -30,3 +30,63 @@ Reconnaissance (Port Scanning)
 - Disable unused services if they are not required  
 - Restrict access to services using firewall rules  
 - Regularly monitor open ports and running services
+
+
+
+
+---
+
+## Incident 2: SSH Brute Force Attempt
+
+## Raw Scan / Logs
+Failed password for invalid user admin from 192.168.56.105 port 45322 ssh2
+Failed password for invalid user admin from 192.168.56.105 port 45324 ssh2
+Failed password for invalid user admin from 192.168.56.105 port 45326 ssh2
+Multiple authentication failures detected within a short time period
+
+---
+
+## Incident Description
+
+Multiple failed SSH authentication attempts were detected on the system from a single IP address.
+
+The attacker tried different common usernames such as "admin", "root", and "test".
+
+---
+
+## Why this is important
+
+This pattern is typical for a brute force attack targeting SSH services.
+
+Repeated login attempts can indicate automated password guessing tools.
+
+---
+
+## Analysis
+
+The activity suggests an SSH brute force attempt from IP 192.168.56.105.
+
+The attacker is likely attempting to gain unauthorized access by guessing credentials.
+
+---
+
+## Incident Type
+
+Credential Access Attempt (SSH Brute Force)
+
+---
+
+## Recommendations
+
+- Disable root login via SSH  
+- Use strong password policies or SSH keys  
+- Enable fail2ban or similar protection tools  
+- Restrict SSH access to trusted IP addresses
+
+
+
+
+
+
+
+
